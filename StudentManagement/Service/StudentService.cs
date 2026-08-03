@@ -8,7 +8,6 @@ public class StudentService
 
     public void AddStudent(string name, int age,string gender)
     {
-        int index = 0;
         Student student = new Student()
         {
             ID = _students.Count + 1,
@@ -29,5 +28,29 @@ public class StudentService
             Console.WriteLine($"Age: {item.Age}");
             Console.WriteLine();
         }
+    }
+
+    public void DeleteStudent(int id)
+    {
+        Student? student = _students.FirstOrDefault(x => x.ID == id);
+        if (student != null)
+        {
+            _students.Remove(student);
+            Console.WriteLine($"{student.ID} has been deleted");                
+        }
+        else
+            Console.WriteLine($"{id} not found");
+    }
+    
+    public List<Student> FindStudents(string name)
+    {
+        List<Student> students = new List<Student>();
+        foreach (var item in _students)
+        {
+            if (item.Name == name)
+                students.Add(item);
+        }
+
+        return students;
     }
 }
