@@ -9,8 +9,9 @@ while (true)
     Console.WriteLine("2-Show Student");
     Console.WriteLine("3-Delete Student");
     Console.WriteLine("4-Search Student");
-    Console.WriteLine("5-Exit");
-    Console.WriteLine("=============");
+    Console.WriteLine("5-Search Student");
+    Console.WriteLine("6-Exit");
+    Console.WriteLine("===============");
     if (!int.TryParse(Console.ReadLine(), out int read))
     {
         Console.WriteLine("invalid input");
@@ -58,6 +59,15 @@ while (true)
                 }
                 break;
         case 5:
+            Console.WriteLine("Enter ID:");
+            if (!int.TryParse(Console.ReadLine(), out int id))
+            {
+                Console.WriteLine("Invalid ID");
+                continue;
+            }
+            studentService.UpdateStudent(id);
+            break;
+        case 6:
             return;
     }
 }
