@@ -64,4 +64,9 @@ public class StudentService
     {
         student.Gender = gender;
     }
+
+    public List<Student> GetStudents()
+    {
+        return _students;
+    }
 }
